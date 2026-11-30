@@ -27,6 +27,20 @@ $env:NODE_PATH = "$env:TEMP\pdflib\node_modules"
 node pdf/troca-pagina.js "AUVP Escola.pdf" "$env:TEMP\eco.pdf" 3
 ```
 
+**QR code do WhatsApp (página 10):** um cartão branco ao lado do botão "Quero
+fazer parte da AUVP", feito em `pdf/qrcode-fechamento.htm` (imagem em
+`pdf/img/qrcode-whatsapp.png`) e carimbado por cima da página pelo
+`pdf/carimba.js`. O botão e o cartão abrem o mesmo link do WhatsApp. O carimbo
+soma à página: para trocar o QR, parta do PDF sem ele (o do commit anterior ao
+"PDF ganha QR code do WhatsApp") ou o cartão novo fica por cima do antigo.
+Com o pdf-lib no `NODE_PATH`, como acima:
+
+```powershell
+$wa = "https://wa.me/556234139882?text=Conferi%20a%20apresenta%C3%A7%C3%A3o%20da%20AUVP%20Escola%20e%20quero%20saber%20como%20fazer%20parte%21"
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --no-pdf-header-footer --virtual-time-budget=15000 "--print-to-pdf=$env:TEMP\qr.pdf" "$PWD\pdf\qrcode-fechamento.htm"
+node pdf/carimba.js "AUVP Escola.pdf" "$env:TEMP\qr.pdf" 10 444 86 "$wa@444,86,544,190" "$wa@51,86,295,126"
+```
+
 O `pdf/guia-auvp-escola.htm` (e o `AUVP Escola - 2026.pdf` gerado dele) é a
 versão anterior do guia, em fundo claro. O site não aponta mais para ele.
 
