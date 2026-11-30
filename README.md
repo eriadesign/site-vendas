@@ -6,31 +6,10 @@ abrir o `index.htm` no navegador.
 
 Navegação: setas `←` `→` entre seções, `H` ou `Esc` para a Home. O menu lateral
 abre pelo ícone ☰ no canto superior esquerdo (basta passar o mouse); as teclas
-de 1 a 9 levam direto a cada seção, na ordem do menu. O guia em PDF pode ser
-baixado pelo menu lateral, em duas versões.
+de 1 a 9 levam direto a cada seção, na ordem do menu. O guia em PDF (`AUVP Escola.pdf`)
+pode ser baixado pelo botão "Baixar PDF" do menu lateral.
 
 ## PDF de download
-
-O guia existe em duas versões, iguais em tudo menos na última página:
-
-| No menu lateral | Arquivo | Página 10 |
-| --- | --- | --- |
-| Baixar PDF · WhatsApp | `AUVP Escola.pdf` | QR code e botão para o WhatsApp |
-| Baixar PDF · Formulário | `AUVP Escola - Formulario.pdf` | botão para o formulário (`form.auvp.com.br`, com UTMs `PDF_vendas` / `link` / `organico`), sem QR code |
-
-As duas baixam com o nome `AUVP Escola.pdf`. A versão do formulário é feita a
-partir do PDF sem o QR code (o do commit `b9a43b5`), com dois carimbos na
-página 10: o ícone do WhatsApp do botão é coberto por um ícone de formulário
-(`pdf/icone-formulario.htm`) e o botão ganha o link:
-
-```powershell
-$form = "https://form.auvp.com.br/to/DSo4JgH8?utm_source=PDF_vendas&utm_medium=link&utm_campaign=organico"
-cmd /c 'git show "b9a43b5:AUVP Escola.pdf" > "AUVP Escola - Formulario.pdf"'
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --no-pdf-header-footer "--print-to-pdf=$env:TEMP\ic.pdf" "$PWD\pdf\icone-formulario.htm"
-node pdf/carimba.js "AUVP Escola - Formulario.pdf" "$env:TEMP\ic.pdf" 10 70.5 98.5 "$form@51,86,295,126"
-```
-
-Mudanças nas outras páginas precisam ser feitas nos dois arquivos.
 
 O `AUVP Escola.pdf` (10 páginas, visual escuro) veio pronto do site-vendas-v2
 e **não tem a fonte completa neste repositório**. Só a página 3, a do

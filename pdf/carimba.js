@@ -8,8 +8,7 @@
    Uso (na raiz do repositório, com o pdf-lib no NODE_PATH, ver README):
      node pdf/carimba.js "AUVP Escola.pdf" cartao.pdf <página> <x> <y> [url@x1,y1,x2,y2 ...]
    x e y: canto inferior esquerdo do cartão, em pontos (origem embaixo à
-   esquerda, como no PDF). Cada url@retângulo vira uma área clicável.
-   Com "-" no lugar do carimbo (e x, y quaisquer), só os links entram. */
+   esquerda, como no PDF). Cada url@retângulo vira uma área clicável. */
 const fs = require('fs');
 const { PDFDocument, PDFName, PDFString, PDFArray } = require('pdf-lib');
 
@@ -19,14 +18,12 @@ async function main() {
     throw new Error('uso: node pdf/carimba.js <pdf> <carimbo.pdf> <página> <x> <y> [url@x1,y1,x2,y2 ...]');
   }
   const doc = await PDFDocument.load(fs.readFileSync(base), { updateMetadata: false });
+  const fonte = await PDFDocument.load(fs.readFileSync(carimbo));
   const ctx = doc.context;
   const pagina = doc.getPage(Number(num) - 1);
 
-  let emb = null;
-  if (carimbo !== '-') {
-    [emb] = await doc.embedPdf(await PDFDocument.load(fs.readFileSync(carimbo)), [0]);
-    pagina.drawPage(emb, { x: Number(x), y: Number(y), width: emb.width, height: emb.height });
-  }
+  const [emb] = await doc.embedPdf(fonte, [0]);
+  pagina.drawPage(emb, { x: Number(x), y: Number(y), width: emb.width, height: emb.height });
 
   let annots = pagina.node.lookupMaybe(PDFName.of('Annots'), PDFArray);
   if (!annots) { annots = ctx.obj([]); pagina.node.set(PDFName.of('Annots'), annots); }
@@ -41,6 +38,6 @@ async function main() {
   }
 
   fs.writeFileSync(base, await doc.save({ useObjectStreams: false }));
-  console.log('página ' + num + ': ' + (emb ? 'cartão de ' + emb.width.toFixed(0) + 'x' + emb.height.toFixed(0) + ' pt em ' + x + ',' + y : 'sem carimbo') + ', ' + links.length + ' links');
+  console.log('página ' + num + ': cartão de ' + emb.width.toFixed(0) + 'x' + emb.height.toFixed(0) + ' pt em ' + x + ',' + y + ', ' + links.length + ' links');
 }
 main().catch(e => { console.error(e.message || e); process.exit(1); });
