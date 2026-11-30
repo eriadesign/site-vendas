@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AUVP Escola - QR code do fechamento (página 10 do PDF)</title>
+<!-- Cartão com o QR code do WhatsApp que vai por cima da página 10 do
+     "AUVP Escola.pdf", ao lado do botão "Quero fazer parte da AUVP".
+     A página tem o tamanho exato do cartão (100 x 104 pt) e é carimbada no
+     PDF pelo pdf/carimba.js (ver README). O QR leva a:
+     https://wa.me/556234139882?text=Conferi a apresentação da AUVP Escola e quero saber como fazer parte! -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:100pt 104pt;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;width:100pt;height:104pt;background:#fff;overflow:hidden}
+.cartao{width:100pt;height:104pt;padding:5pt 5pt 0;display:flex;flex-direction:column;align-items:center;border-top:2.5pt solid #EFBF4E}
+.cartao img{width:76pt;height:76pt;display:block}
+.cartao p{margin:2.5pt 0 0;font-family:'Sora',system-ui,sans-serif;font-weight:700;font-size:6pt;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;text-align:center;color:#18181B}
+.cartao p span{color:#B8860B}
+</style>
+</head>
+<body>
+<div class="cartao">
+  <img src="img/qrcode-whatsapp.png" alt="QR code do WhatsApp da AUVP">
+  <p>Aponte a câmera<br><span>e fale com a gente</span></p>
+</div>
+</body>
+</html>
